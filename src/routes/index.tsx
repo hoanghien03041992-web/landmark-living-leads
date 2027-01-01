@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 // living room above the form. Wide screens keep the living room behind everything.
 function Index() {
   return (
-    <main className="wide:relative wide:isolate wide:grid wide:min-h-svh wide:grid-cols-[minmax(0,1fr)_min(26rem,46vw)] wide:content-start wide:gap-x-8 wide:overflow-hidden wide:bg-night wide:px-10 wide:pt-[3.25rem] wide:pb-6 lg:wide:content-center lg:wide:items-center lg:wide:px-16 lg:wide:pt-[4.25rem] lg:wide:pb-10">
+    <main className="wide:relative wide:isolate wide:grid wide:min-h-svh wide:grid-cols-[minmax(0,1fr)_min(22rem,46vw)] wide:content-start wide:gap-x-8 wide:overflow-hidden wide:bg-night wide:px-10 wide:pt-[3.25rem] wide:pb-6 lg:wide:content-center lg:wide:items-center lg:wide:px-16 lg:wide:pt-[4.25rem] lg:wide:pb-10">
       <section className="relative isolate flex min-h-[90svh] flex-col overflow-hidden bg-night px-5 pt-4 pb-6 text-night-foreground sm:px-10 sm:pt-8 wide:static wide:isolation-auto wide:block wide:min-h-0 wide:overflow-visible wide:bg-transparent wide:p-0">
         <picture>
           <source
@@ -52,18 +52,18 @@ function Index() {
           chungcutot.net
         </p>
 
-        <h1 className="photo-text animate-rise mt-3 font-display text-[clamp(2rem,10.5vw,5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] sm:mt-6 wide:text-[clamp(2.1rem,min(5.6vw,12svh),6rem)] lg:mt-0">
-          Chiều về,
-          <br />
-          ngắm Sài Gòn
-          <br />
-          từ nhà mình.
-        </h1>
+        <div className="@container mt-3 sm:mt-6 lg:mt-0">
+          <h1 className="photo-text animate-rise font-display text-[clamp(1.25rem,8.9cqi,4.25rem)] leading-[1.15] font-extrabold tracking-[-0.03em] whitespace-nowrap">
+            Chiều về, ngắm Sài Gòn
+            <br />
+            từ nhà mình.
+          </h1>
+        </div>
         <Button
           asChild
           variant="sun"
           size="pill"
-          className="call-ring mt-4 sm:mt-5 ml-[7px] h-12 gap-2.5 self-start px-5 font-semibold tabular-nums lg:mt-8 lg:h-13 lg:px-6 lg:text-xl [&_svg]:size-5"
+          className="call-ring mt-4 ml-[5px] h-10 gap-2 self-start px-4 text-base font-semibold tabular-nums lg:mt-7 lg:h-11 lg:px-5 lg:text-lg [&_svg]:size-4"
         >
           <a href={PHONE_HREF}>
             <Phone aria-hidden />
@@ -80,22 +80,20 @@ function Index() {
         </a>
       </section>
 
-      <section>
+      <section className="bg-secondary px-5 pb-8 sm:pb-14 wide:bg-transparent wide:p-0">
         <img
           src={roomTall.url}
           alt="Phòng khách căn hộ nhìn ra Landmark 81"
           loading="lazy"
           width={1152}
           height={2048}
-          className="aspect-[4/3] w-full object-cover object-[50%_21%] sm:aspect-video wide:hidden"
+          className="-mx-5 aspect-[4/3] w-[calc(100%_+_2.5rem)] max-w-none object-cover object-[50%_21%] sm:aspect-video wide:hidden"
         />
         <div
           id="tu-van"
-          className="relative -mt-6 scroll-mt-20 rounded-t-3xl bg-card px-5 pt-7 pb-8 text-card-foreground sm:px-10 sm:pb-14 wide:mt-0 wide:rounded-2xl wide:p-6 wide:shadow-2xl wide:shadow-night/40 lg:wide:p-8"
+          className="relative mx-auto -mt-10 max-w-sm scroll-mt-20 rounded-2xl bg-card p-5 text-card-foreground shadow-xl shadow-night/15 wide:mt-0 wide:shadow-2xl wide:shadow-night/40 lg:wide:p-6"
         >
-          <div className="mx-auto max-w-md">
-            <LeadForm />
-          </div>
+          <LeadForm />
         </div>
       </section>
     </main>
