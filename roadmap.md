@@ -4,5 +4,5 @@
 - [x] Làm lại khung form cho đẹp và nhỏ gọn (bỏ kiểu bảng kẻ dòng)
 - [x] Ô "Nhu cầu tìm căn hộ của bạn" với chữ gợi ý chạy liên tục
 - [x] Khung form chạm chân ảnh căn hộ, bo góc vừa
-- [ ] Xuất bản bản mới để bạn xem thử
+- [x] Xuất bản bản mới để bạn xem thử
 - [ ] Gắn tên miền chungcutot.net (chờ gói trả phí và xuất bản)
