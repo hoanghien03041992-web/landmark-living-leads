@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project decisions
+
+- Form leads go straight to Google Sheets and Telegram through the connector gateway, with no database, because the owner chose those as the only destinations.
+- A lead counts as received when at least one of the two channels accepts it, so one outage never loses a customer.
