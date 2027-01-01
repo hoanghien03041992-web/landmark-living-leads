@@ -87,11 +87,11 @@ function Index() {
           loading="lazy"
           width={1152}
           height={2048}
-          className="-mx-5 aspect-[4/3] w-[calc(100%_+_2.5rem)] max-w-none object-cover object-[50%_21%] sm:aspect-video wide:hidden"
+          className="-mx-5 block aspect-[4/3] w-[calc(100%_+_2.5rem)] max-w-none object-cover object-[50%_21%] sm:aspect-video wide:hidden"
         />
         <div
           id="tu-van"
-          className="relative mx-auto -mt-10 max-w-[21rem] scroll-mt-20 rounded-3xl bg-card p-5 text-card-foreground shadow-xl shadow-night/15 wide:mt-0 wide:shadow-2xl wide:shadow-night/40"
+          className="relative mx-auto max-w-[21rem] scroll-mt-20 rounded-2xl bg-card p-5 text-card-foreground shadow-xl shadow-night/15 wide:shadow-2xl wide:shadow-night/40"
         >
           <LeadForm />
         </div>

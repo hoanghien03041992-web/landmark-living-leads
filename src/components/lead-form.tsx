@@ -1,13 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
 import { useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, House, Phone, User } from "lucide-react";
+import { Check, Phone, User } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
+import { NeedField } from "@/components/need-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact";
 import { leadSchema, type Lead } from "@/lib/lead-schema";
 import { sendLead } from "@/lib/leads.functions";
@@ -126,21 +126,7 @@ export function LeadForm() {
           <FieldError id="phone-error" message={errors.phone} />
         </div>
         <div>
-          <Label htmlFor="need" className="sr-only">
-            Bạn đang tìm căn thế nào? (không bắt buộc)
-          </Label>
-          <div className="relative">
-            <House className={iconClass} aria-hidden />
-            <Textarea
-              id="need"
-              name="need"
-              placeholder="Căn bạn tìm (nếu có)"
-              rows={1}
-              maxLength={1000}
-              aria-describedby="need-error"
-              className={`${fieldClass} field-sizing-content block h-auto max-h-28 min-h-12 resize-none py-[0.6875rem]`}
-            />
-          </div>
+          <NeedField />
           <FieldError id="need-error" message={errors.need} />
         </div>
       </div>
