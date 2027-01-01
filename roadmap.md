@@ -1,4 +1,5 @@
 - [x] Nối Google Sheets và thử lưu một khách
 - [x] Trang chủ: điện thoại hai hình (gia đình ở ban công, phòng khách trên form), máy tính một ảnh nền phòng khách
 - [x] Telegram: gửi thử một khách về Thăng 094 Phạm
+- [x] Làm lại khung form cho đẹp và nhỏ gọn (bỏ kiểu bảng kẻ dòng)
 - [ ] Gắn tên miền chungcutot.net (chờ gói trả phí và xuất bản)

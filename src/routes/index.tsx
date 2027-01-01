@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 // living room above the form. Wide screens keep the living room behind everything.
 function Index() {
   return (
-    <main className="wide:relative wide:isolate wide:grid wide:min-h-svh wide:grid-cols-[minmax(0,1fr)_min(22rem,46vw)] wide:content-start wide:gap-x-8 wide:overflow-hidden wide:bg-night wide:px-10 wide:pt-[3.25rem] wide:pb-6 lg:wide:content-center lg:wide:items-center lg:wide:px-16 lg:wide:pt-[4.25rem] lg:wide:pb-10">
+    <main className="wide:relative wide:isolate wide:grid wide:min-h-svh wide:grid-cols-[minmax(0,1fr)_min(21rem,46vw)] wide:content-start wide:gap-x-8 wide:overflow-hidden wide:bg-night wide:px-10 wide:pt-[3.25rem] wide:pb-6 lg:wide:content-center lg:wide:items-center lg:wide:px-16 lg:wide:pt-[4.25rem] lg:wide:pb-10">
       <section className="relative isolate flex min-h-[90svh] flex-col overflow-hidden bg-night px-5 pt-4 pb-6 text-night-foreground sm:px-10 sm:pt-8 wide:static wide:isolation-auto wide:block wide:min-h-0 wide:overflow-visible wide:bg-transparent wide:p-0">
         <picture>
           <source
@@ -91,7 +91,7 @@ function Index() {
         />
         <div
           id="tu-van"
-          className="relative mx-auto -mt-10 max-w-sm scroll-mt-20 rounded-2xl bg-card p-5 text-card-foreground shadow-xl shadow-night/15 wide:mt-0 wide:shadow-2xl wide:shadow-night/40 lg:wide:p-6"
+          className="relative mx-auto -mt-10 max-w-[21rem] scroll-mt-20 rounded-3xl bg-card p-5 text-card-foreground shadow-xl shadow-night/15 wide:mt-0 wide:shadow-2xl wide:shadow-night/40"
         >
           <LeadForm />
         </div>
