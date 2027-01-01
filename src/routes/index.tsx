@@ -4,6 +4,7 @@ import { Phone } from "lucide-react";
 import roomTall from "@/assets/phong-khach-landmark-doc.webp.asset.json";
 import roomWide from "@/assets/phong-khach-landmark.webp.asset.json";
 import { LeadForm } from "@/components/lead-form";
+import { Button } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact";
 
 const title = "Căn hộ chung cư TP. Hồ Chí Minh | Chung Cư Tốt";
@@ -42,7 +43,7 @@ function Index() {
 
       <p className="text-lg font-semibold">chungcutot.net</p>
 
-      <div className="grid flex-1 content-between gap-y-44 lg:grid-cols-[minmax(0,1fr)_26rem] lg:content-center lg:items-center lg:gap-x-16">
+      <div className="grid flex-1 content-between gap-y-36 lg:grid-cols-[minmax(0,1fr)_26rem] lg:content-center lg:items-center lg:gap-x-16">
         <div className="mt-6 lg:mt-0">
           <h1 className="animate-rise font-display text-[clamp(2.5rem,11.5vw,5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[clamp(3rem,min(5.6vw,12svh),6rem)]">
             Chiều về,
@@ -51,13 +52,17 @@ function Index() {
             <br />
             từ nhà mình.
           </h1>
-          <a
-            href={PHONE_HREF}
-            className="mt-3 inline-flex h-12 items-center gap-2.5 text-lg font-semibold underline-offset-4 hover:underline lg:mt-6 lg:text-xl"
+          <Button
+            asChild
+            variant="sun"
+            size="pill"
+            className="mt-6 gap-3 text-xl font-bold shadow-lg shadow-night/40 lg:mt-8 lg:h-16 lg:text-2xl [&_svg]:size-6"
           >
-            <Phone className="size-5 text-sun" aria-hidden />
-            {PHONE_DISPLAY}
-          </a>
+            <a href={PHONE_HREF}>
+              <Phone aria-hidden />
+              Gọi {PHONE_DISPLAY}
+            </a>
+          </Button>
         </div>
 
         <div className="mx-auto w-full max-w-md rounded-2xl bg-card p-5 text-card-foreground shadow-2xl shadow-night/40 sm:p-8 lg:mx-0">
