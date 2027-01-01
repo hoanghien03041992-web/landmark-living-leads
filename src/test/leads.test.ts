@@ -9,24 +9,18 @@ function stubServices(status: { sheets: number; telegram: number }) {
   const calls: { url: string; body: string }[] = [];
   vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
     calls.push({ url, body: String(init.body) });
-    return new Response("{}", {
-      status: url.includes("google_sheets") ? status.sheets : status.telegram,
-    });
+    if (url.includes("telegram")) return new Response("{}", { status: status.telegram });
+    return new Response(JSON.stringify({ ok: status.sheets === 200 }), { status: status.sheets });
   });
   return calls;
 }
 
 describe("customer enquiries", () => {
   beforeEach(() => {
-    for (const name of [
-      "LOVABLE_API_KEY",
-      "GOOGLE_SHEETS_API_KEY",
-      "TELEGRAM_API_KEY",
-      "LEADS_SHEET_ID",
-      "LEADS_TELEGRAM_CHAT_ID",
-    ]) {
-      vi.stubEnv(name, "test");
-    }
+    vi.stubEnv("SHEETS_WEBHOOK_URL", "https://script.google.com/macros/s/test/exec");
+    vi.stubEnv("SHEETS_WEBHOOK_SECRET", "test");
+    vi.stubEnv("TELEGRAM_BOT_TOKEN", "test");
+    vi.stubEnv("LEADS_TELEGRAM_CHAT_ID", "test");
     vi.spyOn(console, "error").mockImplementation(() => {});
   });
 

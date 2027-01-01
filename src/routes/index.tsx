@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, Phone } from "lucide-react";
 
-import roomTall from "@/assets/phong-khach-landmark-doc.webp.asset.json";
-import roomWide from "@/assets/phong-khach-landmark.webp.asset.json";
-import familyTall from "@/assets/sai-gon-toi-doc.webp.asset.json";
 import { LeadForm } from "@/components/lead-form";
 import { Button } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact";
+
+// Ảnh nằm trong public/images, phục vụ trực tiếp từ Cloudflare.
+const roomTall = { url: "/images/room-tall.webp" };
+const roomWide = { url: "/images/room-wide.webp" };
+const familyTall = { url: "/images/hero-m.webp" };
 
 const title = "Căn hộ chung cư TP. Hồ Chí Minh | Chung Cư Tốt";
 const description =
