@@ -68,9 +68,9 @@ export function LeadForm() {
   }
 
   return (
-    <form method="post" noValidate onSubmit={handleSubmit} className="grid gap-4">
+    <form method="post" noValidate onSubmit={handleSubmit} className="grid gap-3 sm:gap-4">
       <h2 className="mb-1 text-center text-balance">
-        <span className="block font-display text-[clamp(1.05rem,5.1vw,1.4rem)] leading-tight font-extrabold tracking-tight sm:text-2xl">
+        <span className="block font-display text-[clamp(1.05rem,5.1vw,1.4rem)] leading-tight font-extrabold tracking-tight lg:text-2xl">
           Bạn đang quan tâm căn hộ nào?
         </span>{" "}
         <span className="mt-1.5 block text-[clamp(0.85rem,4.1vw,1rem)] leading-snug font-medium">
@@ -78,12 +78,13 @@ export function LeadForm() {
         </span>
       </h2>
 
-      <div className="grid gap-2">
+      <div className="grid gap-1.5 sm:gap-2">
         <Label htmlFor="name">Tên của bạn</Label>
         <Input
           id="name"
           name="name"
           autoComplete="name"
+          enterKeyHint="next"
           maxLength={100}
           aria-invalid={Boolean(errors.name)}
           aria-describedby="name-error"
@@ -92,7 +93,7 @@ export function LeadForm() {
         <FieldError id="name-error" message={errors.name} />
       </div>
 
-      <div className="grid gap-2">
+      <div className="grid gap-1.5 sm:gap-2">
         <Label htmlFor="phone">Số điện thoại</Label>
         <Input
           id="phone"
@@ -100,6 +101,7 @@ export function LeadForm() {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
+          enterKeyHint="send"
           maxLength={30}
           aria-invalid={Boolean(errors.phone)}
           aria-describedby="phone-error"
@@ -108,7 +110,7 @@ export function LeadForm() {
         <FieldError id="phone-error" message={errors.phone} />
       </div>
 
-      <div className="grid gap-2">
+      <div className="grid gap-1.5 sm:gap-2">
         <Label htmlFor="need" className="leading-snug">
           Bạn đang tìm căn thế nào?{" "}
           <span className="text-xs font-normal whitespace-nowrap text-muted-foreground">
@@ -121,7 +123,7 @@ export function LeadForm() {
           maxLength={1000}
           placeholder="Ví dụ: 2 phòng ngủ, Bình Thạnh, khoảng 5 tỷ"
           aria-describedby="need-error"
-          className={`min-h-20 resize-none py-3 ${fieldClass}`}
+          className={`min-h-16 resize-none py-2 sm:min-h-20 sm:py-3 ${fieldClass}`}
         />
         <FieldError id="need-error" message={errors.need} />
       </div>

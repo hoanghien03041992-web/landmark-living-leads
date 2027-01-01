@@ -29,23 +29,26 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="relative isolate flex min-h-svh flex-col overflow-hidden bg-night px-5 py-6 text-night-foreground sm:px-10 lg:px-16 lg:py-10">
+    <main className="relative isolate flex min-h-svh flex-col overflow-hidden bg-night px-4 py-4 text-night-foreground sm:px-10 sm:py-6 lg:px-16 lg:py-10">
       <picture>
-        <source media="(max-width: 1023px)" srcSet={roomTall.url} />
+        <source
+          media="(min-width: 64rem), (min-width: 40rem) and (min-aspect-ratio: 4/3)"
+          srcSet={roomWide.url}
+        />
         <img
-          src={roomWide.url}
+          src={roomTall.url}
           alt="Phòng khách căn hộ nhìn ra sông Sài Gòn và Landmark 81"
           fetchPriority="high"
-          className="animate-settle absolute inset-0 -z-20 size-full object-cover object-top lg:object-[40%_50%]"
+          className="animate-settle absolute inset-0 -z-20 h-full w-[145%] max-w-none object-cover object-left-top sm:w-full sm:object-top wide:object-[40%_50%]"
         />
       </picture>
       <div className="photo-shade absolute inset-0 -z-10" />
 
       <p className="photo-text text-lg font-semibold">chungcutot.net</p>
 
-      <div className="grid flex-1 content-between gap-y-36 lg:grid-cols-[minmax(0,1fr)_26rem] lg:content-center lg:items-center lg:gap-x-16">
-        <div className="mt-6 lg:mt-0">
-          <h1 className="photo-text animate-rise font-display text-[clamp(2.5rem,11.5vw,5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[clamp(3rem,min(5.6vw,12svh),6rem)]">
+      <div className="grid flex-1 content-between gap-y-16 sm:gap-y-36 wide:grid-cols-[minmax(0,1fr)_min(26rem,46vw)] lg:content-center lg:items-center wide:gap-x-8 lg:gap-x-16">
+        <div className="mt-3 sm:mt-6 lg:mt-0">
+          <h1 className="photo-text animate-rise font-display text-[clamp(2.25rem,11vw,5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] wide:text-[clamp(2.1rem,min(5.6vw,12svh),6rem)]">
             Chiều về,
             <br />
             ngắm Sài Gòn
@@ -56,7 +59,7 @@ function Index() {
             asChild
             variant="sun"
             size="pill"
-            className="call-ring mt-6 ml-[7px] h-12 gap-2.5 px-5 font-bold tabular-nums lg:mt-8 lg:h-13 lg:px-6 lg:text-xl [&_svg]:size-5"
+            className="call-ring mt-5 ml-[7px] h-12 gap-2.5 px-5 font-semibold tabular-nums lg:mt-8 lg:h-13 lg:px-6 lg:text-xl [&_svg]:size-5"
           >
             <a href={PHONE_HREF}>
               <Phone aria-hidden />
@@ -65,7 +68,7 @@ function Index() {
           </Button>
         </div>
 
-        <div className="mx-auto w-full max-w-md rounded-2xl bg-card p-5 text-card-foreground shadow-2xl shadow-night/40 sm:p-8 lg:mx-0">
+        <div className="mx-auto w-full max-w-md rounded-2xl bg-card p-4 text-card-foreground shadow-2xl shadow-night/40 sm:p-6 lg:p-8 wide:mx-0">
           <LeadForm />
         </div>
       </div>

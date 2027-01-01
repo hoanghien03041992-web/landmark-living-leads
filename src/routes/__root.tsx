@@ -81,11 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#050d2e" },
       { title: "Chung Cư Tốt" },
-      { name: "description", content: "Căn hộ chung cư TP. Hồ Chí Minh. Để lại số, chúng tôi gọi lại." },
+      {
+        name: "description",
+        content: "Căn hộ chung cư TP. Hồ Chí Minh. Để lại số, chúng tôi gọi lại.",
+      },
       { name: "author", content: "Chung Cư Tốt" },
       { property: "og:title", content: "Chung Cư Tốt" },
-      { property: "og:description", content: "Căn hộ chung cư TP. Hồ Chí Minh. Để lại số, chúng tôi gọi lại." },
+      {
+        property: "og:description",
+        content: "Căn hộ chung cư TP. Hồ Chí Minh. Để lại số, chúng tôi gọi lại.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

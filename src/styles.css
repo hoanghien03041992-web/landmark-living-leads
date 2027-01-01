@@ -10,6 +10,12 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Two columns: computers, and phones or tablets turned sideways. */
+@custom-variant wide {
+  @media (width >= 64rem), (width >= 40rem) and (aspect-ratio >= 4/3) {
+    @slot;
+  }
+}
 
 /*
  * Design system definition.
@@ -234,7 +240,7 @@
     color-mix(in oklab, var(--night) 0%, transparent) 30rem
   );
 
-  @media (width >= 64rem) {
+  @media (width >= 64rem), (width >= 40rem) and (aspect-ratio >= 4/3) {
     background-image:
       linear-gradient(
         to top right,
