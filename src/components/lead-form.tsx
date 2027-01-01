@@ -57,7 +57,7 @@ export function LeadForm() {
 
   if (mutation.isSuccess) {
     return (
-      <div role="status" className="animate-rise">
+      <div role="status" className="animate-rise grid justify-items-center py-10 text-center">
         <span className="grid size-14 place-items-center rounded-full bg-sun text-sun-foreground">
           <Check className="size-7" aria-hidden />
         </span>
@@ -68,12 +68,12 @@ export function LeadForm() {
   }
 
   return (
-    <form method="post" noValidate onSubmit={handleSubmit} className="grid gap-5">
-      <h2 className="mb-1 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+    <form method="post" noValidate onSubmit={handleSubmit} className="grid gap-4">
+      <h2 className="mb-1 text-center font-display text-[1.4rem] leading-tight font-extrabold tracking-tight sm:text-[1.7rem]">
         Để lại số, chúng tôi gọi lại
       </h2>
 
-      <div className="grid gap-2.5">
+      <div className="grid gap-2">
         <Label htmlFor="name">Tên của bạn</Label>
         <Input
           id="name"
@@ -82,12 +82,12 @@ export function LeadForm() {
           maxLength={100}
           aria-invalid={Boolean(errors.name)}
           aria-describedby="name-error"
-          className={`h-13 ${fieldClass}`}
+          className={`h-12 ${fieldClass}`}
         />
         <FieldError id="name-error" message={errors.name} />
       </div>
 
-      <div className="grid gap-2.5">
+      <div className="grid gap-2">
         <Label htmlFor="phone">Số điện thoại</Label>
         <Input
           id="phone"
@@ -98,20 +98,25 @@ export function LeadForm() {
           maxLength={30}
           aria-invalid={Boolean(errors.phone)}
           aria-describedby="phone-error"
-          className={`h-13 ${fieldClass}`}
+          className={`h-12 ${fieldClass}`}
         />
         <FieldError id="phone-error" message={errors.phone} />
       </div>
 
-      <div className="grid gap-2.5">
-        <Label htmlFor="need">Bạn đang tìm căn thế nào? (không bắt buộc)</Label>
+      <div className="grid gap-2">
+        <Label htmlFor="need" className="leading-snug">
+          Bạn đang tìm căn thế nào?{" "}
+          <span className="text-xs font-normal whitespace-nowrap text-muted-foreground">
+            (không bắt buộc)
+          </span>
+        </Label>
         <Textarea
           id="need"
           name="need"
           maxLength={1000}
           placeholder="Ví dụ: 2 phòng ngủ, Bình Thạnh, khoảng 5 tỷ"
           aria-describedby="need-error"
-          className={`min-h-24 py-3 ${fieldClass}`}
+          className={`min-h-20 resize-none py-3 ${fieldClass}`}
         />
         <FieldError id="need-error" message={errors.need} />
       </div>

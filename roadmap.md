@@ -1,4 +1,4 @@
-- [x] Landing page theo hình mẫu (ảnh tĩnh, form để lại số)
 - [x] Nối Google Sheets và thử lưu một khách
-- [ ] Telegram: bot đã nối; chờ chủ trang xác nhận người nhận, rồi lưu LEADS_TELEGRAM_CHAT_ID và gửi thử
+- [x] Trang chủ một ảnh nền (phòng khách nhìn ra Landmark 81), lớp phủ tối sau chữ, form gọn cân đối
+- [x] Telegram: gửi thử một khách về Thăng 094 Phạm
 - [ ] Gắn tên miền chungcutot.net (chờ gói trả phí và xuất bản)

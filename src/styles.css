@@ -161,10 +161,6 @@
     border-color: var(--color-border);
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     font-family: var(--font-sans);
     background-color: var(--color-background);
@@ -195,12 +191,33 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .animate-settle,
   .animate-rise {
     animation: none;
+  }
+}
+
+/* Darkens the photo behind the headline and fades out over the view. */
+@utility photo-shade {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--night) 82%, transparent),
+    color-mix(in oklab, var(--night) 58%, transparent) 22rem,
+    color-mix(in oklab, var(--night) 10%, transparent) 30rem
+  );
+
+  @media (width >= 64rem) {
+    background-image:
+      linear-gradient(
+        to top right,
+        color-mix(in oklab, var(--night) 92%, transparent),
+        color-mix(in oklab, var(--night) 62%, transparent) 38%,
+        transparent 68%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--night) 55%, transparent),
+        transparent 9rem
+      );
   }
 }
