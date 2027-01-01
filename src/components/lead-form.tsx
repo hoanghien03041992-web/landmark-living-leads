@@ -69,8 +69,13 @@ export function LeadForm() {
 
   return (
     <form method="post" noValidate onSubmit={handleSubmit} className="grid gap-4">
-      <h2 className="mb-1 text-center font-display text-[1.4rem] leading-tight font-extrabold tracking-tight sm:text-[1.7rem]">
-        Để lại số, chúng tôi gọi lại
+      <h2 className="mb-1 text-center text-balance">
+        <span className="block font-display text-[clamp(1.05rem,5.1vw,1.4rem)] leading-tight font-extrabold tracking-tight sm:text-2xl">
+          Bạn đang quan tâm căn hộ nào?
+        </span>{" "}
+        <span className="mt-1.5 block text-[clamp(0.85rem,4.1vw,1rem)] leading-snug font-medium">
+          Hãy để tôi tư vấn nhanh cho bạn nhé!
+        </span>
       </h2>
 
       <div className="grid gap-2">

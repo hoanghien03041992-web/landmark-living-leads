@@ -41,11 +41,11 @@ function Index() {
       </picture>
       <div className="photo-shade absolute inset-0 -z-10" />
 
-      <p className="text-lg font-semibold">chungcutot.net</p>
+      <p className="photo-text text-lg font-semibold">chungcutot.net</p>
 
       <div className="grid flex-1 content-between gap-y-36 lg:grid-cols-[minmax(0,1fr)_26rem] lg:content-center lg:items-center lg:gap-x-16">
         <div className="mt-6 lg:mt-0">
-          <h1 className="animate-rise font-display text-[clamp(2.5rem,11.5vw,5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[clamp(3rem,min(5.6vw,12svh),6rem)]">
+          <h1 className="photo-text animate-rise font-display text-[clamp(2.5rem,11.5vw,5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] lg:text-[clamp(3rem,min(5.6vw,12svh),6rem)]">
             Chiều về,
             <br />
             ngắm Sài Gòn
@@ -56,7 +56,7 @@ function Index() {
             asChild
             variant="sun"
             size="pill"
-            className="mt-6 gap-3 text-xl font-bold shadow-lg shadow-night/40 lg:mt-8 lg:h-16 lg:text-2xl [&_svg]:size-6"
+            className="call-ring mt-6 ml-[7px] h-12 gap-2.5 px-5 font-bold tabular-nums lg:mt-8 lg:h-13 lg:px-6 lg:text-xl [&_svg]:size-5"
           >
             <a href={PHONE_HREF}>
               <Phone aria-hidden />
