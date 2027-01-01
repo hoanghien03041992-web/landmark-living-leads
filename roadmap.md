@@ -1,5 +1,4 @@
 - [x] Landing page theo hình mẫu (ảnh tĩnh, form để lại số)
-- [ ] Nối Google Sheets: tạo bảng tính, lưu LEADS_SHEET_ID
-- [ ] Nối bot Telegram: lấy chat nhận tin, lưu LEADS_TELEGRAM_CHAT_ID
-- [ ] Gửi thử một khách, kiểm tra cả hai nơi, xoá dòng thử
-- [ ] Gắn tên miền chungcutot.net (cần gói trả phí và xuất bản)
+- [x] Nối Google Sheets và thử lưu một khách
+- [ ] Telegram: bot đã nối; chờ chủ trang xác nhận người nhận, rồi lưu LEADS_TELEGRAM_CHAT_ID và gửi thử
+- [ ] Gắn tên miền chungcutot.net (chờ gói trả phí và xuất bản)
