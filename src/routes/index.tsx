@@ -80,20 +80,22 @@ function Index() {
         </a>
       </section>
 
-      <section className="bg-secondary px-5 pb-8 sm:pb-14 wide:bg-transparent wide:p-0">
+      <section className="bg-card wide:bg-transparent">
         <img
           src={roomTall.url}
           alt="Phòng khách căn hộ nhìn ra Landmark 81"
           loading="lazy"
           width={1152}
           height={2048}
-          className="-mx-5 block aspect-[4/3] w-[calc(100%_+_2.5rem)] max-w-none object-cover object-[50%_21%] sm:aspect-video wide:hidden"
+          className="block aspect-[4/3] w-full object-cover object-[50%_21%] sm:aspect-video wide:hidden"
         />
         <div
           id="tu-van"
-          className="relative mx-auto max-w-[21rem] scroll-mt-20 rounded-2xl bg-card p-5 text-card-foreground shadow-xl shadow-night/15 wide:shadow-2xl wide:shadow-night/40"
+          className="relative scroll-mt-20 bg-card px-5 pt-5 pb-7 text-card-foreground wide:rounded-2xl wide:pb-5 wide:shadow-2xl wide:shadow-night/40"
         >
-          <LeadForm />
+          <div className="mx-auto max-w-md">
+            <LeadForm />
+          </div>
         </div>
       </section>
     </main>
