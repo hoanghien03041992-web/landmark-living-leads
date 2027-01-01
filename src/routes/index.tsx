@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Phone } from "lucide-react";
+import { ArrowDown, Phone } from "lucide-react";
 
 import roomTall from "@/assets/phong-khach-landmark-doc.webp.asset.json";
 import roomWide from "@/assets/phong-khach-landmark.webp.asset.json";
+import familyTall from "@/assets/sai-gon-toi-doc.webp.asset.json";
 import { LeadForm } from "@/components/lead-form";
 import { Button } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact";
@@ -27,51 +28,76 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Phones and upright tablets stack two photos: the family on the balcony, then the
+// living room above the form. Wide screens keep the living room behind everything.
 function Index() {
   return (
-    <main className="relative isolate flex min-h-svh flex-col overflow-hidden bg-night px-4 py-4 text-night-foreground sm:px-10 sm:py-6 lg:px-16 lg:py-10">
-      <picture>
-        <source
-          media="(min-width: 64rem), (min-width: 40rem) and (min-aspect-ratio: 4/3)"
-          srcSet={roomWide.url}
-        />
+    <main className="wide:relative wide:isolate wide:grid wide:min-h-svh wide:grid-cols-[minmax(0,1fr)_min(26rem,46vw)] wide:content-start wide:gap-x-8 wide:overflow-hidden wide:bg-night wide:px-10 wide:pt-[3.25rem] wide:pb-6 lg:wide:content-center lg:wide:items-center lg:wide:px-16 lg:wide:pt-[4.25rem] lg:wide:pb-10">
+      <section className="relative isolate flex min-h-[90svh] flex-col overflow-hidden bg-night px-5 pt-4 pb-6 text-night-foreground sm:px-10 sm:pt-8 wide:static wide:isolation-auto wide:block wide:min-h-0 wide:overflow-visible wide:bg-transparent wide:p-0">
+        <picture>
+          <source
+            media="(min-width: 64rem), (min-width: 40rem) and (min-aspect-ratio: 4/3)"
+            srcSet={roomWide.url}
+          />
+          <img
+            src={familyTall.url}
+            alt="Căn hộ nhìn ra sông Sài Gòn và Landmark 81"
+            fetchPriority="high"
+            className="animate-settle absolute inset-0 -z-20 size-full object-cover object-top wide:object-[40%_50%]"
+          />
+        </picture>
+        <div className="photo-shade absolute inset-0 -z-10" />
+
+        <p className="photo-text text-lg font-semibold wide:absolute wide:top-6 wide:left-10 lg:wide:top-10 lg:wide:left-16">
+          chungcutot.net
+        </p>
+
+        <h1 className="photo-text animate-rise mt-3 font-display text-[clamp(2rem,10.5vw,5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] sm:mt-6 wide:text-[clamp(2.1rem,min(5.6vw,12svh),6rem)] lg:mt-0">
+          Chiều về,
+          <br />
+          ngắm Sài Gòn
+          <br />
+          từ nhà mình.
+        </h1>
+        <Button
+          asChild
+          variant="sun"
+          size="pill"
+          className="call-ring mt-4 sm:mt-5 ml-[7px] h-12 gap-2.5 self-start px-5 font-semibold tabular-nums lg:mt-8 lg:h-13 lg:px-6 lg:text-xl [&_svg]:size-5"
+        >
+          <a href={PHONE_HREF}>
+            <Phone aria-hidden />
+            Gọi {PHONE_DISPLAY}
+          </a>
+        </Button>
+
+        <a
+          href="#tu-van"
+          className="mt-auto inline-flex h-12 items-center gap-2 self-start rounded-full bg-night/60 px-6 text-base font-semibold backdrop-blur-md focus-visible:ring-3 focus-visible:ring-night-foreground focus-visible:outline-hidden wide:hidden"
+        >
+          Nhận tư vấn
+          <ArrowDown className="size-5" aria-hidden />
+        </a>
+      </section>
+
+      <section>
         <img
           src={roomTall.url}
-          alt="Phòng khách căn hộ nhìn ra sông Sài Gòn và Landmark 81"
-          fetchPriority="high"
-          className="animate-settle absolute inset-0 -z-20 h-full w-[145%] max-w-none object-cover object-left-top sm:w-full sm:object-top wide:object-[40%_50%]"
+          alt="Phòng khách căn hộ nhìn ra Landmark 81"
+          loading="lazy"
+          width={1152}
+          height={2048}
+          className="aspect-[4/3] w-full object-cover object-[50%_21%] sm:aspect-video wide:hidden"
         />
-      </picture>
-      <div className="photo-shade absolute inset-0 -z-10" />
-
-      <p className="photo-text text-lg font-semibold">chungcutot.net</p>
-
-      <div className="grid flex-1 content-between gap-y-16 sm:gap-y-36 wide:grid-cols-[minmax(0,1fr)_min(26rem,46vw)] lg:content-center lg:items-center wide:gap-x-8 lg:gap-x-16">
-        <div className="mt-3 sm:mt-6 lg:mt-0">
-          <h1 className="photo-text animate-rise font-display text-[clamp(2.25rem,11vw,5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] wide:text-[clamp(2.1rem,min(5.6vw,12svh),6rem)]">
-            Chiều về,
-            <br />
-            ngắm Sài Gòn
-            <br />
-            từ nhà mình.
-          </h1>
-          <Button
-            asChild
-            variant="sun"
-            size="pill"
-            className="call-ring mt-5 ml-[7px] h-12 gap-2.5 px-5 font-semibold tabular-nums lg:mt-8 lg:h-13 lg:px-6 lg:text-xl [&_svg]:size-5"
-          >
-            <a href={PHONE_HREF}>
-              <Phone aria-hidden />
-              Gọi {PHONE_DISPLAY}
-            </a>
-          </Button>
+        <div
+          id="tu-van"
+          className="relative -mt-6 scroll-mt-20 rounded-t-3xl bg-card px-5 pt-7 pb-8 text-card-foreground sm:px-10 sm:pb-14 wide:mt-0 wide:rounded-2xl wide:p-6 wide:shadow-2xl wide:shadow-night/40 lg:wide:p-8"
+        >
+          <div className="mx-auto max-w-md">
+            <LeadForm />
+          </div>
         </div>
-
-        <div className="mx-auto w-full max-w-md rounded-2xl bg-card p-4 text-card-foreground shadow-2xl shadow-night/40 sm:p-6 lg:p-8 wide:mx-0">
-          <LeadForm />
-        </div>
-      </div>
+      </section>
     </main>
   );
 }
